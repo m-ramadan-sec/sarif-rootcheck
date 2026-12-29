@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Match SARIF locations against your Git checkout before upload. SARIF Rootcheck identifies missing directory prefixes and can write a reviewed copy offline.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>SARIF Rootcheck — Validate SARIF paths before upload</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="canonical" href="https://sarif.moramadan.com/">
+  <link rel="alternate" hreflang="en" href="https://sarif.moramadan.com/">
+  <link rel="alternate" hreflang="ar" href="https://sarif.moramadan.com/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://sarif.moramadan.com/">
+  <meta property="og:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
+  <meta property="og:description" content="Match SARIF locations against your Git checkout before upload. SARIF Rootcheck identifies missing directory prefixes and can write a reviewed copy offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sarif.moramadan.com/">
+  <meta property="og:image" content="https://sarif.moramadan.com/mark.svg">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SARIF Rootcheck", "url": "https://sarif.moramadan.com/", "description": "Match SARIF locations against your Git checkout before upload. SARIF Rootcheck identifies missing directory prefixes and can write a reviewed copy offline.", "softwareVersion": "0.2.0", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cross-platform", "license": "https://opensource.org/license/mit", "sameAs": "https://github.com/m-ramadan-sec/sarif-rootcheck", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "maintainer": {"@type": "Person", "name": "Mohamed Ramadan", "url": "https://www.moramadan.com/"}}</script>
+</head>
+<body class="sarif">
+  <header>
+    <a href="./" dir="ltr"><img alt="" width="38" height="38" src="mark.svg">SARIF Rootcheck</a>
+    <nav><a href="ar.html" lang="ar">العربية</a><a href="https://github.com/m-ramadan-sec/sarif-rootcheck">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section>
+      <div>
+        <small dir="ltr">v0.2.0 · Python · MIT</small>
+        <h1>Where did the findings go?</h1>
+        <p>Match SARIF locations against your Git checkout before upload. SARIF Rootcheck identifies missing directory prefixes and can write a reviewed copy offline.</p>
+        <div class="links"><a class="primary" href="#start">Try locally</a><a href="https://github.com/m-ramadan-sec/sarif-rootcheck/releases/tag/v0.2.0">Release ↗</a></div>
+      </div>
+      <aside aria-label="Example">
+        <div class="stat" dir="ltr">subfolder.sarif <strong>0 → 2 / 2</strong></div>
+        <pre>src/app.py
+src/policy.py
+
++ services/api/</pre>
+        <p>Neither path matches the example tree until you restore the services/api/ prefix. Both paths match in corrected.sarif.</p>
+        <details><summary>What if two folders match?</summary><p>In twins.txt two prefixes fit. Rootcheck refuses to pick one. Review the checkout and scanner configuration before changing paths.</p></details>
+      </aside>
+    </section>
+    <section id="start">
+      <div>
+        <h2>Run the CLI</h2>
+        <p>From Python 3.11+, try the bundled mismatch. Expect a nonzero exit. Repeat with examples/corrected.sarif for a passing check. No upload or API key.</p>
+        <pre><code>git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git
+cd sarif-rootcheck
+python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</code></pre>
+        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0">Read the documentation ↗</a>
+      </div>
+      <div>
+        <h2>GitHub Actions</h2>
+        <p>Run after checkout and report generation. The default check leaves your file unchanged. A fix needs an explicit prefix and a new output path. Matching paths do not guarantee GitHub accepts the report.</p>
+        <pre><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
+  with:
+    report: results.sarif</code></pre>
+        <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="https://www.moramadan.com/">Mohamed Ramadan</a><a href="https://linkmeter.moramadan.com/">LinkMeter</a><a href="https://github.com/m-ramadan-sec/sarif-rootcheck/blob/v0.2.0/LICENSE">MIT</a></footer>
+</body>
+</html>
