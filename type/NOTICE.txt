@@ -1,0 +1,6 @@
+Locally served WOFF2 files via Fontsource under SIL OFL 1.1.
+See the adjacent license files.
+
+IBM Plex Sans — https://fontsource.org/fonts/ibm-plex-sans
+IBM Plex Mono — https://fontsource.org/fonts/ibm-plex-mono
+IBM Plex Sans Arabic — https://fontsource.org/fonts/ibm-plex-sans-arabic
