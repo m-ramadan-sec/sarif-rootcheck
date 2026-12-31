@@ -78,7 +78,7 @@
         "url": "https://sarif.moramadan.com/",
         "description": "Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.",
         "image": "https://sarif.moramadan.com/icons/app-512.png",
-        "softwareVersion": "0.2.0",
+        "softwareVersion": "0.3.0",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Cross-platform",
         "license": "https://opensource.org/license/mit",
@@ -133,7 +133,7 @@
       <div>
         <h2>Why SARIF paths go missing</h2>
         <p>A scan in <bdi>services/api/</bdi> reports <bdi>src/app.py</bdi>. In the Git checkout the path is <bdi>services/api/src/app.py</bdi>. Compare the CLI results below to see why a prefix can be ambiguous.</p>
-        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0/examples">Browse example files ↗</a>
+        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.3.0/examples">Browse example files ↗</a>
       </div>
       <div>
         <details open>
@@ -173,21 +173,33 @@
       </div>
     </section>
     <section id="start">
-      <div><h2>Run the CLI</h2><p><bdi>Python 3.11+</bdi> · <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/releases/tag/v0.2.0">v0.2.0</a></p></div>
+      <div><h2>Run the CLI</h2><p><bdi>Python 3.11+</bdi> · <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/releases/tag/v0.3.0">v0.3.0</a></p></div>
       <div>
         <p>With Git and Python 3.11 or later, try the included example. Expect a nonzero exit. Repeat with examples/corrected.sarif for a passing check. No upload or API key.</p>
         <div class="snippet">
           <div class="snippet-bar"><bdi>Terminal</bdi></div>
-          <pre dir="ltr"><code><span class="command">git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git</span>
+          <pre dir="ltr"><code><span class="command">git clone --branch v0.3.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git</span>
 <span class="command">cd sarif-rootcheck</span>
 <span class="command">python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</span></code></pre>
         </div>
-        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0">Read the documentation ↗</a>
+        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.3.0">Read the documentation ↗</a>
         <p>After verifying the scan directory, save a separate copy. Existing files are never overwritten.</p>
         <div class="snippet">
           <div class="snippet-bar"><bdi>Terminal</bdi></div>
           <pre dir="ltr"><code>python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --confirm-prefix services/api/ --fix-output reviewed.sarif</code></pre>
         </div>
+      </div>
+    </section>
+    <section id="checkout">
+      <div><h2>Read the checkout directly</h2></div>
+      <div>
+        <p>After installation, run this anywhere inside a trusted checkout. Rootcheck reads the nearest Git tree at HEAD. No manifest is required.</p>
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>Terminal</bdi></div>
+          <pre dir="ltr"><code><span class="command">sarif-rootcheck report.sarif</span></code></pre>
+        </div>
+        <p>We generated reports with Semgrep, Trivy and CodeQL. Each nested run matched 0 of 2 paths against the fixture root. Each root run matched 2 of 2. If paths differ, Rootcheck suggests which scanner setting to review.</p>
+        <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/blob/v0.3.0/docs/scanner-cases.md">Reproduce all six cases ↗</a>
       </div>
     </section>
     <section id="action">
@@ -196,7 +208,7 @@
         <p>Run after checkout and report generation. The default check leaves your file unchanged. A fix needs an explicit prefix and writes a separate copy in the runner’s temporary directory. Matching paths do not guarantee GitHub accepts the report.</p>
         <div class="snippet">
           <div class="snippet-bar"><bdi>GitHub Actions · YAML</bdi></div>
-          <pre dir="ltr"><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
+          <pre dir="ltr"><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.3.0
   with:
     report: results.sarif</code></pre>
         </div>
@@ -209,7 +221,7 @@
     <nav aria-label="Footer">
       <a href="https://linkmeter.moramadan.com/">LinkMeter</a>
       <a href="https://headerhound.moramadan.com/">HeaderHound</a>
-      <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/blob/v0.2.0/LICENSE">MIT</a>
+      <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/blob/v0.3.0/LICENSE">MIT</a>
       <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/blob/main/SECURITY.md">Security</a>
       <a href="type/NOTICE.txt">Typography</a>
       <a href="brands/NOTICE.txt">Icon credits</a>
