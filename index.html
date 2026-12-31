@@ -6,7 +6,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>SARIF Rootcheck — Validate SARIF paths before upload</title>
-  <meta name="description" content="Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.">
+  <meta name="description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
+  <link rel="author" href="https://github.com/m-ramadan-sec">
   <link rel="canonical" href="https://sarif.moramadan.com/">
   <link rel="alternate" hreflang="en" href="https://sarif.moramadan.com/">
   <link rel="alternate" hreflang="ar" href="https://sarif.moramadan.com/ar.html">
@@ -26,7 +27,7 @@
   <link rel="stylesheet" href="site.css">
   <meta property="og:site_name" content="SARIF Rootcheck">
   <meta property="og:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
-  <meta property="og:description" content="Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.">
+  <meta property="og:description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sarif.moramadan.com/">
   <meta property="og:locale" content="en_US">
@@ -38,7 +39,7 @@
   <meta property="og:image:alt" content="SARIF Rootcheck — Validate SARIF paths before upload">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
-  <meta name="twitter:description" content="Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.">
+  <meta name="twitter:description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
   <meta name="twitter:image" content="https://sarif.moramadan.com/preview-en.png">
   <meta name="twitter:image:alt" content="SARIF Rootcheck — Validate SARIF paths before upload">
   <script type="application/ld+json">{
@@ -52,13 +53,16 @@
         "inLanguage": [
           "en",
           "ar"
-        ]
+        ],
+        "publisher": {
+          "@id": "https://www.moramadan.com/#person"
+        }
       },
       {
         "@type": "WebPage",
         "name": "SARIF Rootcheck — Validate SARIF paths before upload",
         "url": "https://sarif.moramadan.com/",
-        "description": "Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.",
+        "description": "Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.",
         "isPartOf": {
           "@id": "https://sarif.moramadan.com/#site"
         },
@@ -84,14 +88,23 @@
           "priceCurrency": "USD"
         },
         "maintainer": {
-          "@type": "Person",
-          "name": "Mohamed Ramadan",
-          "url": "https://www.moramadan.com/"
+          "@id": "https://www.moramadan.com/#person"
         },
         "@id": "https://sarif.moramadan.com/#software",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "softwareRequirements": "Python 3.11+"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.moramadan.com/#person",
+        "name": "Mohamed Ramadan",
+        "alternateName": [
+          "محمد رمضان",
+          "m-ramadan-sec"
+        ],
+        "url": "https://www.moramadan.com/",
+        "sameAs": "https://github.com/m-ramadan-sec"
       }
     ]
   }</script>
@@ -173,7 +186,7 @@ python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-path
     </section>
   </main>
   <footer>
-    <a class="owner" href="https://www.moramadan.com/" dir="ltr"><img src="mark.svg" width="25" height="25" alt="">Mohamed Ramadan</a>
+    <a class="owner" href="https://www.moramadan.com/" dir="ltr"><img src="mark.svg" width="25" height="25" alt="">Maintained by Mohamed Ramadan</a>
     <nav aria-label="Footer">
       <a href="https://linkmeter.moramadan.com/">LinkMeter</a>
       <a href="https://headerhound.moramadan.com/">HeaderHound</a>
