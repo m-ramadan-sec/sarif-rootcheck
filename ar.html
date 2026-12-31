@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير</title>
   <meta name="description" content="اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.">
   <link rel="author" href="https://github.com/m-ramadan-sec">
@@ -25,6 +25,7 @@
   <meta name="application-name" content="SARIF Rootcheck">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="site.css">
+  <script src="copy.js" defer></script>
   <meta property="og:site_name" content="SARIF Rootcheck">
   <meta property="og:title" content="SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير">
   <meta property="og:description" content="اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.">
@@ -137,27 +138,36 @@
       <div>
         <details open>
           <summary>مجلد واحد يطابق الملفين</summary>
-          <pre>run 0  candidate  |  0/2 matched  2 missing  0 unsupported
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>النتيجة</bdi></div>
+            <pre dir="ltr"><code>run 0  candidate  |  0/2 matched  2 missing  0 unsupported
   1 possible prefix for 2 distinct paths
   Prefix: &quot;services/api/&quot;
   result 0  missing &quot;src/app.py&quot;
   result 1  missing &quot;src/policy.py&quot;
-  Verify the scan directory and regenerate with repository-relative paths.</pre>
+  Verify the scan directory and regenerate with repository-relative paths.</code></pre>
+          </div>
           <p>يحتوي المجلدان على src/app.py، لكن services/api/ وحده يحتوي أيضًا على src/policy.py. تأكد من مجلد الفحص قبل اعتماد البادئة.</p>
         </details>
         <details>
           <summary>مجلدان يطابقان التقرير نفسه</summary>
-          <pre>run 0  ambiguous  |  0/2 matched  2 missing  0 unsupported
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>النتيجة</bdi></div>
+            <pre dir="ltr"><code>run 0  ambiguous  |  0/2 matched  2 missing  0 unsupported
   2 possible prefixes for 2 distinct paths
   result 0  missing &quot;src/app.py&quot;
   result 1  missing &quot;src/policy.py&quot;
-  Several directories fit. Check the scanner working directory.</pre>
+  Several directories fit. Check the scanner working directory.</code></pre>
+          </div>
           <p>في ملف twins.txt يوجد الملفان في المجلدين. تتوقف الأداة دون اختيار أحدهما.</p>
         </details>
         <details>
           <summary>النسخة المصحّحة تطابق شجرة الملفات</summary>
-          <pre>run 0  matched  |  2/2 matched  0 missing  0 unsupported
-  All supported primary paths are in the manifest.</pre>
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>النتيجة</bdi></div>
+            <pre dir="ltr"><code>run 0  matched  |  2/2 matched  0 missing  0 unsupported
+  All supported primary paths are in the manifest.</code></pre>
+          </div>
           <p>أعد اختبار corrected.sarif مع tree.txt. يتطابق المساران.</p>
         </details>
       </div>
@@ -166,21 +176,30 @@
       <div><h2>التشغيل المحلي</h2><p><bdi>Python 3.11+</bdi> · <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/releases/tag/v0.2.0">v0.2.0</a></p></div>
       <div>
         <p>استخدم Git وPython 3.11 أو أحدث. يفشل الفحص الأول عمدًا بسبب اختلاف المسارات. أعده باستخدام examples/corrected.sarif لنجاح المطابقة دون رفع الملف أو استخدام مفتاح API.</p>
-        <pre><code>git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git
-cd sarif-rootcheck
-python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</code></pre>
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>الطرفية</bdi></div>
+          <pre dir="ltr"><code><span class="command">git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git</span>
+<span class="command">cd sarif-rootcheck</span>
+<span class="command">python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</span></code></pre>
+        </div>
         <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0">اقرأ التوثيق ↗</a>
         <p>بعد التأكد من مجلد الفحص، احفظ نسخة مستقلة. لا تستبدل الأداة أي ملف موجود.</p>
-        <pre>python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --confirm-prefix services/api/ --fix-output reviewed.sarif</pre>
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>الطرفية</bdi></div>
+          <pre dir="ltr"><code>python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --confirm-prefix services/api/ --fix-output reviewed.sarif</code></pre>
+        </div>
       </div>
     </section>
     <section id="action">
       <div><h2>GitHub Actions</h2></div>
       <div>
         <p>شغّل الإجراء بعد جلب المشروع وإنشاء التقرير. الفحص الافتراضي لا يغيّر الملف. يتطلب التصحيح تأكيد البادئة ويحفظ نسخة منفصلة في المجلد المؤقت لبيئة التشغيل. تطابق المسارات وحده لا يضمن قبول GitHub للتقرير.</p>
-        <pre><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>GitHub Actions · YAML</bdi></div>
+          <pre dir="ltr"><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
   with:
     report: results.sarif</code></pre>
+        </div>
         <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>
       </div>
     </section>

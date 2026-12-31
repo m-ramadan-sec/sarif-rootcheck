@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>SARIF Rootcheck — Validate SARIF paths before upload</title>
   <meta name="description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
   <link rel="author" href="https://github.com/m-ramadan-sec">
@@ -25,6 +25,7 @@
   <meta name="application-name" content="SARIF Rootcheck">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="site.css">
+  <script src="copy.js" defer></script>
   <meta property="og:site_name" content="SARIF Rootcheck">
   <meta property="og:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
   <meta property="og:description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
@@ -137,27 +138,36 @@
       <div>
         <details open>
           <summary>A single directory matches both files</summary>
-          <pre>run 0  candidate  |  0/2 matched  2 missing  0 unsupported
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>Output</bdi></div>
+            <pre dir="ltr"><code>run 0  candidate  |  0/2 matched  2 missing  0 unsupported
   1 possible prefix for 2 distinct paths
   Prefix: &quot;services/api/&quot;
   result 0  missing &quot;src/app.py&quot;
   result 1  missing &quot;src/policy.py&quot;
-  Verify the scan directory and regenerate with repository-relative paths.</pre>
+  Verify the scan directory and regenerate with repository-relative paths.</code></pre>
+          </div>
           <p>Both services contain src/app.py, but only services/api/ contains src/policy.py as well. Verify the scan directory before applying this prefix.</p>
         </details>
         <details>
           <summary>Two directories fit the same report</summary>
-          <pre>run 0  ambiguous  |  0/2 matched  2 missing  0 unsupported
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>Output</bdi></div>
+            <pre dir="ltr"><code>run 0  ambiguous  |  0/2 matched  2 missing  0 unsupported
   2 possible prefixes for 2 distinct paths
   result 0  missing &quot;src/app.py&quot;
   result 1  missing &quot;src/policy.py&quot;
-  Several directories fit. Check the scanner working directory.</pre>
+  Several directories fit. Check the scanner working directory.</code></pre>
+          </div>
           <p>With twins.txt, both directories contain both files. Rootcheck leaves the choice to you.</p>
         </details>
         <details>
           <summary>The corrected copy matches the tree</summary>
-          <pre>run 0  matched  |  2/2 matched  0 missing  0 unsupported
-  All supported primary paths are in the manifest.</pre>
+          <div class="snippet">
+            <div class="snippet-bar"><bdi>Output</bdi></div>
+            <pre dir="ltr"><code>run 0  matched  |  2/2 matched  0 missing  0 unsupported
+  All supported primary paths are in the manifest.</code></pre>
+          </div>
           <p>Recheck corrected.sarif against tree.txt. Both paths resolve.</p>
         </details>
       </div>
@@ -166,21 +176,30 @@
       <div><h2>Run the CLI</h2><p><bdi>Python 3.11+</bdi> · <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/releases/tag/v0.2.0">v0.2.0</a></p></div>
       <div>
         <p>With Git and Python 3.11 or later, try the included example. Expect a nonzero exit. Repeat with examples/corrected.sarif for a passing check. No upload or API key.</p>
-        <pre><code>git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git
-cd sarif-rootcheck
-python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</code></pre>
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>Terminal</bdi></div>
+          <pre dir="ltr"><code><span class="command">git clone --branch v0.2.0 https://github.com/m-ramadan-sec/sarif-rootcheck.git</span>
+<span class="command">cd sarif-rootcheck</span>
+<span class="command">python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --show-paths</span></code></pre>
+        </div>
         <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0">Read the documentation ↗</a>
         <p>After verifying the scan directory, save a separate copy. Existing files are never overwritten.</p>
-        <pre>python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --confirm-prefix services/api/ --fix-output reviewed.sarif</pre>
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>Terminal</bdi></div>
+          <pre dir="ltr"><code>python -m sarif_rootcheck examples/subfolder.sarif examples/tree.txt --confirm-prefix services/api/ --fix-output reviewed.sarif</code></pre>
+        </div>
       </div>
     </section>
     <section id="action">
       <div><h2>GitHub Actions</h2></div>
       <div>
         <p>Run after checkout and report generation. The default check leaves your file unchanged. A fix needs an explicit prefix and writes a separate copy in the runner’s temporary directory. Matching paths do not guarantee GitHub accepts the report.</p>
-        <pre><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
+        <div class="snippet">
+          <div class="snippet-bar"><bdi>GitHub Actions · YAML</bdi></div>
+          <pre dir="ltr"><code>- uses: m-ramadan-sec/sarif-rootcheck@v0.2.0
   with:
     report: results.sarif</code></pre>
+        </div>
         <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>
       </div>
     </section>
