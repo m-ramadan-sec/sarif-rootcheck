@@ -89,7 +89,9 @@
           "url": "https://www.moramadan.com/"
         },
         "@id": "https://sarif.moramadan.com/#software",
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "softwareRequirements": "Python 3.11+"
       }
     ]
   }</script>
@@ -107,7 +109,7 @@
   <main>
     <section class="intro">
       <h1>Check SARIF paths before you upload.</h1>
-      <p>A scanner ran inside a subfolder. GitHub expects paths from the repository root. Find the missing prefix against your checkout and review a corrected copy locally.</p>
+      <p>Check a SARIF report against your Git checkout before uploading it to GitHub code scanning. Find missing monorepo prefixes and review a corrected copy locally.</p>
       <div class="links">
         <a href="#start">Run locally</a>
         <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>
@@ -115,8 +117,8 @@
     </section>
     <section>
       <div>
-        <h2>One report, three outcomes</h2>
-        <p>These are actual CLI results from the bundled fixtures. Expand each case to compare the file paths.</p>
+        <h2>Why SARIF paths go missing</h2>
+        <p>A scan in <bdi>services/api/</bdi> reports <bdi>src/app.py</bdi>. In the Git checkout the path is <bdi>services/api/src/app.py</bdi>. Compare the CLI results below to see why a prefix can be ambiguous.</p>
         <a href="https://github.com/m-ramadan-sec/sarif-rootcheck/tree/v0.2.0/examples">Browse example files ↗</a>
       </div>
       <div>
