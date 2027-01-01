@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>SARIF Rootcheck — Validate SARIF paths before upload</title>
-  <meta name="description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
-  <link rel="author" href="https://github.com/m-ramadan-sec">
+  <title>SARIF Rootcheck — Check file paths before GitHub code scanning</title>
+  <meta name="description" content="Check SARIF paths against Git before uploading to GitHub code scanning. Mohamed Ramadan’s open-source tool finds missing directory prefixes and suggests fixes.">
+  <meta name="author" content="Mohamed Ramadan">
+  <link rel="author" href="https://www.moramadan.com/">
   <link rel="canonical" href="https://sarif.moramadan.com/">
   <link rel="alternate" hreflang="en" href="https://sarif.moramadan.com/">
   <link rel="alternate" hreflang="ar" href="https://sarif.moramadan.com/ar/">
@@ -27,8 +28,8 @@
   <link rel="stylesheet" href="site.css">
   <script src="copy.js" defer></script>
   <meta property="og:site_name" content="SARIF Rootcheck">
-  <meta property="og:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
-  <meta property="og:description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
+  <meta property="og:title" content="SARIF Rootcheck — Check file paths before GitHub code scanning">
+  <meta property="og:description" content="Check SARIF paths against Git before uploading to GitHub code scanning. Mohamed Ramadan’s open-source tool finds missing directory prefixes and suggests fixes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sarif.moramadan.com/">
   <meta property="og:locale" content="en_US">
@@ -39,8 +40,8 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="SARIF Rootcheck — Validate SARIF paths before upload">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SARIF Rootcheck — Validate SARIF paths before upload">
-  <meta name="twitter:description" content="Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.">
+  <meta name="twitter:title" content="SARIF Rootcheck — Check file paths before GitHub code scanning">
+  <meta name="twitter:description" content="Check SARIF paths against Git before uploading to GitHub code scanning. Mohamed Ramadan’s open-source tool finds missing directory prefixes and suggests fixes.">
   <meta name="twitter:image" content="https://sarif.moramadan.com/preview-en.png">
   <meta name="twitter:image:alt" content="SARIF Rootcheck — Validate SARIF paths before upload">
   <script type="application/ld+json">{
@@ -61,22 +62,29 @@
       },
       {
         "@type": "WebPage",
-        "name": "SARIF Rootcheck — Validate SARIF paths before upload",
+        "name": "SARIF Rootcheck — Check file paths before GitHub code scanning",
         "url": "https://sarif.moramadan.com/",
-        "description": "Find missing directory prefixes in SARIF reports before uploading to GitHub code scanning. SARIF Rootcheck is an offline tool maintained by Mohamed Ramadan.",
+        "description": "Check SARIF paths against Git before uploading to GitHub code scanning. Mohamed Ramadan’s open-source tool finds missing directory prefixes and suggests fixes.",
         "isPartOf": {
           "@id": "https://sarif.moramadan.com/#site"
         },
         "inLanguage": "en",
         "mainEntity": {
           "@id": "https://sarif.moramadan.com/#software"
+        },
+        "@id": "https://sarif.moramadan.com/#page",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "mentions": {
+          "@id": "https://sarif.moramadan.com/#source"
         }
       },
       {
         "@type": "SoftwareApplication",
         "name": "SARIF Rootcheck",
         "url": "https://sarif.moramadan.com/",
-        "description": "Check SARIF paths against a Git checkout locally or in GitHub Actions. Find missing directory prefixes and save a corrected copy after review.",
+        "description": "Check SARIF paths against Git before uploading to GitHub code scanning. Mohamed Ramadan’s open-source tool finds missing directory prefixes and suggests fixes.",
         "image": "https://sarif.moramadan.com/icons/app-512.png",
         "softwareVersion": "0.3.0",
         "applicationCategory": "DeveloperApplication",
@@ -94,7 +102,33 @@
         "@id": "https://sarif.moramadan.com/#software",
         "inLanguage": "en",
         "isAccessibleForFree": true,
-        "softwareRequirements": "Python 3.11+"
+        "softwareRequirements": "Python 3.11+",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "featureList": [
+          "Check report paths against a Git tree locally or in GitHub Actions",
+          "Identify missing or ambiguous directory prefixes",
+          "Write a separate copy after explicit confirmation"
+        ],
+        "alternateName": "sarif-rootcheck"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://sarif.moramadan.com/#source",
+        "name": "SARIF Rootcheck",
+        "url": "https://sarif.moramadan.com/",
+        "codeRepository": "https://github.com/m-ramadan-sec/sarif-rootcheck",
+        "programmingLanguage": [
+          "Python"
+        ],
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "targetProduct": {
+          "@id": "https://sarif.moramadan.com/#software"
+        }
       },
       {
         "@type": "Person",
@@ -123,7 +157,7 @@
   <main>
     <section class="intro">
       <h1>Check SARIF paths before you upload.</h1>
-      <p>Check a SARIF report against your Git checkout before uploading it to GitHub code scanning. Find missing monorepo prefixes and review a corrected copy locally.</p>
+      <p>SARIF Rootcheck compares report paths with files in Git. If a scan leaves out a directory, review the suggested prefix and save a corrected copy before uploading to GitHub.</p>
       <div class="links">
         <a href="#start">Run locally</a>
         <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>

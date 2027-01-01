@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير</title>
-  <meta name="description" content="اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.">
-  <link rel="author" href="https://github.com/m-ramadan-sec">
+  <title>SARIF Rootcheck — التحقق من مسارات الملفات قبل الرفع إلى GitHub</title>
+  <meta name="description" content="طابق مسارات تقارير SARIF مع ملفات Git قبل رفعها إلى GitHub. تساعدك أداة SARIF Rootcheck مفتوحة المصدر من تطوير محمد رمضان في تحديد المجلد الناقص وحفظ نسخة مصحّحة.">
+  <meta name="author" content="Mohamed Ramadan">
+  <link rel="author" href="https://www.moramadan.com/">
   <link rel="canonical" href="https://sarif.moramadan.com/ar/">
   <link rel="alternate" hreflang="en" href="https://sarif.moramadan.com/">
   <link rel="alternate" hreflang="ar" href="https://sarif.moramadan.com/ar/">
@@ -27,8 +28,8 @@
   <link rel="stylesheet" href="/site.css">
   <script src="/copy.js" defer></script>
   <meta property="og:site_name" content="SARIF Rootcheck">
-  <meta property="og:title" content="SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير">
-  <meta property="og:description" content="اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.">
+  <meta property="og:title" content="SARIF Rootcheck — التحقق من مسارات الملفات قبل الرفع إلى GitHub">
+  <meta property="og:description" content="طابق مسارات تقارير SARIF مع ملفات Git قبل رفعها إلى GitHub. تساعدك أداة SARIF Rootcheck مفتوحة المصدر من تطوير محمد رمضان في تحديد المجلد الناقص وحفظ نسخة مصحّحة.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sarif.moramadan.com/ar/">
   <meta property="og:locale" content="ar_EG">
@@ -39,8 +40,8 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="SARIF Rootcheck — راجع مسارات SARIF قبل الرفع">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير">
-  <meta name="twitter:description" content="اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.">
+  <meta name="twitter:title" content="SARIF Rootcheck — التحقق من مسارات الملفات قبل الرفع إلى GitHub">
+  <meta name="twitter:description" content="طابق مسارات تقارير SARIF مع ملفات Git قبل رفعها إلى GitHub. تساعدك أداة SARIF Rootcheck مفتوحة المصدر من تطوير محمد رمضان في تحديد المجلد الناقص وحفظ نسخة مصحّحة.">
   <meta name="twitter:image" content="https://sarif.moramadan.com/preview-ar.png">
   <meta name="twitter:image:alt" content="SARIF Rootcheck — راجع مسارات SARIF قبل الرفع">
   <script type="application/ld+json">{
@@ -61,22 +62,29 @@
       },
       {
         "@type": "WebPage",
-        "name": "SARIF Rootcheck — التحقق من مسارات SARIF قبل رفع التقرير",
+        "name": "SARIF Rootcheck — التحقق من مسارات الملفات قبل الرفع إلى GitHub",
         "url": "https://sarif.moramadan.com/ar/",
-        "description": "اكتشف المجلدات المفقودة من مسارات تقارير SARIF قبل رفعها إلى GitHub. راجع نسخة مصححة محليًا بأداة SARIF Rootcheck مفتوحة المصدر التي يديرها محمد رمضان.",
+        "description": "طابق مسارات تقارير SARIF مع ملفات Git قبل رفعها إلى GitHub. تساعدك أداة SARIF Rootcheck مفتوحة المصدر من تطوير محمد رمضان في تحديد المجلد الناقص وحفظ نسخة مصحّحة.",
         "isPartOf": {
           "@id": "https://sarif.moramadan.com/#site"
         },
         "inLanguage": "ar",
         "mainEntity": {
           "@id": "https://sarif.moramadan.com/#software"
+        },
+        "@id": "https://sarif.moramadan.com/ar/#page",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "mentions": {
+          "@id": "https://sarif.moramadan.com/#source"
         }
       },
       {
         "@type": "SoftwareApplication",
         "name": "SARIF Rootcheck",
         "url": "https://sarif.moramadan.com/",
-        "description": "تحقق من مسارات ملفات SARIF في مستودع Git محليًا أو عبر GitHub Actions. اكتشف بادئة المجلد المفقودة واحفظ نسخة مصححة بعد مراجعتك.",
+        "description": "طابق مسارات تقارير SARIF مع ملفات Git قبل رفعها إلى GitHub. تساعدك أداة SARIF Rootcheck مفتوحة المصدر من تطوير محمد رمضان في تحديد المجلد الناقص وحفظ نسخة مصحّحة.",
         "image": "https://sarif.moramadan.com/icons/app-512.png",
         "softwareVersion": "0.3.0",
         "applicationCategory": "DeveloperApplication",
@@ -94,7 +102,33 @@
         "@id": "https://sarif.moramadan.com/#software",
         "inLanguage": "en",
         "isAccessibleForFree": true,
-        "softwareRequirements": "Python 3.11+"
+        "softwareRequirements": "Python 3.11+",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "featureList": [
+          "مراجعة المسارات محليًا أو عبر GitHub Actions",
+          "كشف المجلد الناقص أو وجود أكثر من احتمال",
+          "حفظ نسخة منفصلة بعد تأكيد البادئة"
+        ],
+        "alternateName": "sarif-rootcheck"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://sarif.moramadan.com/#source",
+        "name": "SARIF Rootcheck",
+        "url": "https://sarif.moramadan.com/",
+        "codeRepository": "https://github.com/m-ramadan-sec/sarif-rootcheck",
+        "programmingLanguage": [
+          "Python"
+        ],
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@id": "https://www.moramadan.com/#person"
+        },
+        "targetProduct": {
+          "@id": "https://sarif.moramadan.com/#software"
+        }
       },
       {
         "@type": "Person",
@@ -123,7 +157,7 @@
   <main>
     <section class="intro">
       <h1>راجع مسارات SARIF قبل رفع التقرير.</h1>
-      <p>طابق تقرير SARIF مع ملفات مستودع Git قبل رفعه إلى GitHub Code Scanning. حدّد المجلد المفقود من المسارات وراجع نسخة مصحّحة محليًا.</p>
+      <p>يطابق SARIF Rootcheck مسارات التقرير مع ملفات Git. عند غياب مجلد من المسار، راجع البادئة المقترحة واحفظ نسخة مصحّحة قبل الرفع إلى GitHub.</p>
       <div class="links">
         <a href="#start">تشغيل محلي</a>
         <a href="https://github.com/marketplace/actions/sarif-rootcheck">GitHub Marketplace ↗</a>
